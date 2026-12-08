@@ -18,10 +18,14 @@ if (($tag || $tags) && !($query)) {
         $tags &&
         is_current_url('/tag') &&
         plugin_is_active('CuratescapeTagEnhancements') &&
-        ($cte = get_db()->getTable('CuratescapeTagEnhancement')->findByTagName($tagsParam)) &&
-        $cte->display_title
+        ($cte = get_db()->getTable('CuratescapeTagEnhancement')->findByTagName($tagsParam))
     ) {
-        $seotitle = htmlspecialchars($cte->display_title);
+        if ($cte->display_title) {
+            $seotitle = htmlspecialchars($cte->display_title);
+        }
+        if ($cte->content) {
+            $seodesc = htmlspecialchars(snippet($cte->content, 0, 500, '...'));
+        }
     }
     $bodyclass .=' queryresults';
     $maptype='queryresults';
@@ -59,7 +63,7 @@ if (($tag || $tags) && !($query)) {
     $bodyclass .=' items stories';
 }
 $seotitle = isset($seotitle) ? $seotitle : $title;
-echo head(array('maptype'=>$maptype,'title'=>htmlspecialchars_decode($seotitle),'bodyid'=>'items','bodyclass'=>$bodyclass));
+echo head(array('maptype'=>$maptype,'title'=>htmlspecialchars_decode($seotitle),'seodesc'=>isset($seodesc) ? $seodesc : null,'bodyid'=>'items','bodyclass'=>$bodyclass));
 ?>
 
 <div id="content" role="main" data-scrollto="<?php echo $scroll_to;?>">

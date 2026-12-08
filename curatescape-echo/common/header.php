@@ -23,7 +23,7 @@ if(isset($_COOKIE['neverdarkmode']) && $_COOKIE['neverdarkmode']=="1"){
     ?> 
     <!-- Meta / SEO -->
     <title><?php echo rl_seo_pagetitle($title, $item); ?></title>
-    <meta name="description" content="<?php echo rl_seo_pagedesc($item, $tour, $file); ?>" />
+    <meta name="description" content="<?php echo isset($seodesc) ? $seodesc : rl_seo_pagedesc($item, $tour, $file); ?>" />
     <?php if(
         is_current_url('/search?') || 
         is_current_url('/items/browse?') || 
