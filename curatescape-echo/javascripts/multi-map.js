@@ -1,9 +1,5 @@
 // ported 2.0
-const curatescapeMap = document.querySelector('curatescape-map');
-const overlay = document.querySelector("#multi-map-overlay");
-const container = document.querySelector("#multi-map-container") || false;
-const showmap = document.querySelector("#show-multi-map") || false;
-const showmap_with_marker = document.querySelectorAll("[data-item-id]");
+let curatescapeMap, overlay, container, showmap, showmap_with_marker;
 let requested_marker_id = null;
 
 // OPEN MAP
@@ -46,6 +42,12 @@ const closeMultiMap = () => {
 };
 // MAIN
 const multiMap = ()=>{
+  curatescapeMap = document.querySelector('curatescape-map');
+  overlay = document.querySelector("#multi-map-overlay");
+  container = document.querySelector("#multi-map-container");
+  showmap = document.querySelector("#show-multi-map");
+  showmap_with_marker = document.querySelectorAll("[data-item-id]");
+  if (!overlay || !showmap || !container) return;
   overlay.addEventListener("click", (e) => {
     if (e.target.classList.contains("open")) {
       closeMultiMap();
