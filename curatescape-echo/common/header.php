@@ -170,8 +170,7 @@ if(isset($_COOKIE['neverdarkmode']) && $_COOKIE['neverdarkmode']=="1"){
     <!-- Prevent Firefox FOUC -->
     <script>let ANY_VAR;</script>
 </head>
-
-<body id="<?php echo $bodyid;?>" class="<?php echo $bodyclass;?>">
+<?php echo body_tag(array('id' => $bodyid, 'class' => $bodyclass)); ?>
 
     <div id="site-content">
 
