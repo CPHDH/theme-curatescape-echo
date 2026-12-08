@@ -49,7 +49,8 @@ if(isset($_COOKIE['neverdarkmode']) && $_COOKIE['neverdarkmode']=="1"){
     <?php echo rl_font_loader();?>
 
     <!-- RSS -->
-    <?php echo auto_discovery_link_tags(); ?>
+    <?php // Main feed only: core copies the browse query (tags, search, sort) into feed links.
+    $get = $_GET; $_GET = array(); echo auto_discovery_link_tags(); $_GET = $get; ?>
 
     <!-- Preconnect to Map JSON -->
     <?php if (is_current_url('/items/show') || is_current_url('/tours/show')):?>
