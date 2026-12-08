@@ -132,7 +132,11 @@ if(isset($_COOKIE['neverdarkmode']) && $_COOKIE['neverdarkmode']=="1"){
         loadJS('<?php echo src('global.js', 'javascripts');?>',()=>{
             <?php if (is_current_url('/items/show')):?>
                 loadJS('<?php echo src('items-show.js', 'javascripts');?>');
-            <?php elseif (is_current_url('/tours/show') || is_current_url('/items/browse')):?>
+            <?php elseif (
+				is_current_url('/tours/show') || 
+				is_current_url('/items/browse') || 
+				is_current_url('/tag')
+			):?>
                 loadJS('<?php echo src('multi-map.js', 'javascripts');?>');
             <?php endif;?>
         },true);

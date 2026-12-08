@@ -721,7 +721,7 @@ function rl_priority_nav_links($links=array()){
     switch ($config) {
       case 'items':
         if(!$items){
-          $links[] = '<a class="button transparent '.((is_current_url('/items/browse')) ? 'active' : null).'" href="'.rl_stories_url().'">'.rl_icon("location").rl_item_label(true).'</a>';
+          $links[] = '<a class="button transparent '.((is_current_url('/items/browse') || is_current_url('/tag')) ? 'active' : null).'" href="'.rl_stories_url().'">'.rl_icon("location").rl_item_label(true).'</a>';
           $items++;
         }
         break;
