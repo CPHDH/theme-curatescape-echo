@@ -52,7 +52,7 @@ echo head(array('maptype'=>$maptype,'title'=>htmlspecialchars_decode($title),'bo
 ?>
 
 <div id="content" role="main" data-scrollto="<?php echo $scroll_to;?>">
-
+    <?php fire_plugin_hook('public_items_browse', ['items' => $items, 'view' => $this]); ?>
     <article class="browse stories items">
         <div class="browse-header">
             <?php echo rl_admin_message('items-browse', array('super','admin'));?>
