@@ -44,6 +44,17 @@ if(!function_exists('tour')){
   }
 }
 
+/*
+** plugin_is_active() only reads the database flag. While the plugin's files are
+** newer than its database version (i.e. mid-update), Omeka still reports it as
+** active but doesn't load it, so its view helpers, etc. are missing.
+*/
+function rl_curatescape_loaded()
+{
+  $plugin = Zend_Registry::get('plugin_loader')->getPlugin('Curatescape');
+  return $plugin && $plugin->isLoaded();
+}
+
 function rl_skipStoryTypeLabel($typeid){
   if(
     rl_item_label() == 'Story' &&
@@ -327,7 +338,7 @@ function rl_jQueryConditional($current_url=null, $whitelist=array())
     return true;
   }
   if(
-    !plugin_is_active('Curatescape')
+    !rl_curatescape_loaded()
   ){
     return true;
   }
@@ -484,7 +495,7 @@ function rl_theme_css($media='all')
 */
 function rl_item_label($plural=false)
 {
-    if(plugin_is_active('Curatescape')){
+    if(plugin_is_active('Curatescape') && function_exists('storyLabelString')){
       return storyLabelString($plural);
     } else {
         return $plural ? __('Items') : __('Item');
@@ -497,7 +508,7 @@ function rl_item_label($plural=false)
 */
 function rl_tour_label($plural=false)
 {
-    if(plugin_is_active('Curatescape')){
+    if(plugin_is_active('Curatescape') && function_exists('tourLabelString')){
       return tourLabelString($plural);
     } else {
         return $plural ? __('Tours') : __('Tour');
@@ -733,7 +744,7 @@ function rl_priority_nav_links($links=array()){
         }
         break;
       case 'tours':
-        if(!$tours && plugin_is_active('Curatescape')){
+        if(!$tours && plugin_is_active('Curatescape') && function_exists('tourLabelString')){
           $label = tourLabelString('plural');
           $links[] = '<a class="button transparent '.((is_current_url('/tours/browse')) ? 'active' : null).'" href="'.url('/tours/browse/').'">'.rl_icon("compass").$label.'</a>';
           $tours++;
@@ -907,7 +918,7 @@ function rl_subjects_select($subjects,$num){
 function rl_story_map_single($id=null, $title=null, $location=null, $address=null) 
 {
   if(!$id) return null;
-  if(plugin_is_active('Curatescape')):
+  if(rl_curatescape_loaded()):
     if ( option('curatescape_map_mirror_geolocation') ){
       echo get_view()->CuratescapeMap()->GeolocationShortcode(array($id), null, null, "home-items-map");
     } else {
@@ -930,7 +941,7 @@ function rl_story_map_single($id=null, $title=null, $location=null, $address=nul
 */
 function rl_story_map_multi($tour=false, $hasTerms=false)
 {
-  if(plugin_is_active('Curatescape')):
+  if(rl_curatescape_loaded()):
     if ( !option('curatescape_map_mirror_geolocation') ){
       echo get_view()->CuratescapeMap()->Multi(null, false, "multi", null);
     }
@@ -945,7 +956,7 @@ function rl_homepage_map($viewMapPage=true)
 { ?>
   <section class="inner-padding browse">
     <h2 class="query-header"><?php echo __('%s Map',rl_item_label(false));?></h2>
-    <?php if ( plugin_is_active('Curatescape') ): ?>
+    <?php if ( rl_curatescape_loaded() ): ?>
         <?php if ( option('curatescape_map_mirror_geolocation') ){
           echo get_view()->CuratescapeMap()->GeolocationShortcode(null, null, null, "home-items-map");
         } else {
@@ -974,7 +985,7 @@ function rl_homepage_map($viewMapPage=true)
 */
 function multimap_markup($tour=false, $map_label=null, $button_label=null, $hasTerms=false)
 {
-  if(plugin_is_active('Curatescape')):
+  if(rl_curatescape_loaded()):
     if (!$button_label) {
         $button_label = __('Show Results on Map');
     }
@@ -2156,7 +2167,7 @@ function rl_homepage_stealthmode($html = null)
 */
 function rl_homepage_tours($html=null, $num=4, $scope='featured')
 {
-  if(plugin_is_active('Curatescape') && (get_theme_option('homepage_tours_scope') !== "none")){
+  if(rl_curatescape_loaded() && (get_theme_option('homepage_tours_scope') !== "none")){
     // Build query
     $scope=get_theme_option('homepage_tours_scope') ? get_theme_option('homepage_tours_scope') : $scope;
     $db = get_db();
