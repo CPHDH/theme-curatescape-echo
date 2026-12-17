@@ -1211,10 +1211,10 @@ function rl_filed_under($item = null, $maxlength = 35)
       get_theme_option('item_topic_tag') :
       true;
           
-    if ($useCollection && ($collection = get_collection_for_item()) && $collection->public) {
+    if ($useCollection && ($collection = get_collection_for_item($item)) && $collection->public) {
         $label = metadata($collection,array('Dublin Core','Title'), array('no_filter'=>true));
-        $node = link_to_collection_for_item(snippet($label,0,$maxlength), array('title'=>__('Collection: %s', $label), 'class'=>'tag tag-alt'), 'show');
-    } elseif ($useSubject && $subject = metadata('item', array('Dublin Core', 'Subject'), array('index'=>0,'no_filter'=>true))) {
+        $node = link_to_collection(snippet($label,0,$maxlength), array('title'=>__('Collection: %s', $label), 'class'=>'tag tag-alt'), 'show', $collection);
+    } elseif ($useSubject && $subject = metadata($item, array('Dublin Core', 'Subject'), array('index'=>0,'no_filter'=>true))) {
         $link = WEB_ROOT;
         $link .= htmlentities('/items/browse?term=');
         $link .= rawurlencode($subject);
@@ -1894,36 +1894,7 @@ function rl_homepage_featured($num=4,$html=null,$index=1)
         foreach($items as $item){
           set_current_record('item', $item);
           if($index == 1){
-            if ($item_image = rl_get_first_image_src($item)) {
-              $localPath = FILES_DIR . '/fullsize/' . basename($item_image);
-              $size = (is_string($localPath) && $localPath !== '' && file_exists($localPath)) ? getimagesize($localPath) : false;
-              $orientation = $size && ($size[0] > $size[1]) ? 'landscape' : 'portrait';
-            } elseif (metadata($item, 'has thumbnail') && !preg_match('/ionicons|fallback/i', item_image('fullsize'))) {
-              $img = item_image('fullsize');
-              preg_match('/<img(.*)src(.*)=(.*)"(.*)"/U', $img, $result);
-              $item_image = array_pop($result);
-              $localPath = FILES_DIR . '/fullsize/' . basename($item_image);
-              $size = (is_string($localPath) && $localPath !== '' && file_exists($localPath)) ? getimagesize($localPath) : false;
-              $orientation = $size && ($size[0] > $size[1]) ? 'landscape' : 'portrait';
-            }else{
-              $orientation=null;
-              $item_image=null;
-            }          
-            $primary .= '<article class="featured-card featured-'.$index.'">';
-              $primary .= '<div class="background-image '.$orientation.'" style="background-image:url('.$item_image.')"></div>';
-              $primary .= '<div class="background-gradient"></div>';
-              $primary .= '<div class="featured-card-inner inner-padding">';
-                $primary .= '<div class="featured-card-image">';
-                  $primary .= link_to_item('<span class="item-image '.$orientation.'" style="background-image:url('.$item_image.');" role="img" aria-label="Image: '.metadata($item, array('Dublin Core', 'Title')).'"></span>', array('title'=>metadata($item, array('Dublin Core','Title')),'class'=>'image-container'));
-                $primary .= '</div>';
-                $primary .= '<div class="featured-card-content">';
-                  $primary .= rl_filed_under($item);
-                  $primary .= '<div class="separator wide thin flush-top"></div>';
-                  $primary .= rl_the_title_expanded($item).'<div class="separator"></div>';
-                  $primary .= rl_the_byline($item, false);
-                $primary .= '</div>';
-              $primary .= '</div>';
-            $primary .= '</article>';          
+            $primary .= rl_featured_one($item);
           }else{
             $secondary .= '<article class="featured-card featured-'.$index.'">';
                 $secondary .= '<div class="featured-card-inner inner-padding">';
@@ -1946,6 +1917,48 @@ function rl_homepage_featured($num=4,$html=null,$index=1)
     }    
   }      
 }
+
+/*
+** Featured Single
+*/
+function rl_featured_one($item=null, $html=null)
+{
+  if(!$item) return;
+  //if(!get_current_record('item', false)) set_current_record('item', $item);
+  if ($item_image = rl_get_first_image_src($item)) {
+    $localPath = FILES_DIR . '/fullsize/' . basename($item_image);
+    $size = (is_string($localPath) && $localPath !== '' && file_exists($localPath)) ? getimagesize($localPath) : false;
+    $orientation = $size && ($size[0] > $size[1]) ? 'landscape' : 'portrait';
+  } elseif (metadata($item, 'has thumbnail') && !preg_match('/ionicons|fallback/i', item_image('fullsize', array(), 0, $item))) {
+    $img = item_image('fullsize', array(), 0, $item);
+    preg_match('/<img(.*)src(.*)=(.*)"(.*)"/U', $img, $result);
+    $item_image = array_pop($result);
+    $localPath = FILES_DIR . '/fullsize/' . basename($item_image);
+    $size = (is_string($localPath) && $localPath !== '' && file_exists($localPath)) ? getimagesize($localPath) : false;
+    $orientation = $size && ($size[0] > $size[1]) ? 'landscape' : 'portrait';
+  }else{
+    $orientation=null;
+    $item_image=null;
+  }
+  $html .= '<article class="featured-card featured-1">';
+    $html .= '<div class="background-image '.$orientation.'" style="background-image:url('.$item_image.')"></div>';
+    $html .= '<div class="background-gradient"></div>';
+    $html .= '<div class="featured-card-inner inner-padding">';
+      $html .= '<div class="featured-card-image">';
+        $html .= link_to_item('<span class="item-image '.$orientation.'" style="background-image:url('.$item_image.');" role="img" aria-label="Image: '.metadata($item, array('Dublin Core', 'Title')).'"></span>', array('title'=>metadata($item, array('Dublin Core','Title')),'class'=>'image-container'), 'show', $item);
+      $html .= '</div>';
+      $html .= '<div class="featured-card-content">';
+        $html .= rl_filed_under($item);
+        $html .= '<div class="separator wide thin flush-top"></div>';
+        $html .= rl_the_title_expanded($item).'<div class="separator"></div>';
+        $html .= rl_the_byline($item, false);
+      $html .= '</div>';
+    $html .= '</div>';
+  $html .= '</article>';
+  return $html;
+}
+
+
 
 /*
 ** Homepage Recent/Random Items
