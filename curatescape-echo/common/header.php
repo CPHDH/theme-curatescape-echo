@@ -1,10 +1,12 @@
 <?php
-// set html class for dark mode capability
+// dark mode
 // see also global.js for cookie management
 $htmlclass = (get_theme_option('enable_dark_mode')) ? 'darkallowed' : 'darkdisabled_admin';
 if(isset($_COOKIE['neverdarkmode']) && $_COOKIE['neverdarkmode']=="1"){
     $htmlclass = 'darkdisabled_user';
 }
+// cte highlights
+$htmlclass .= (get_theme_option('cte_highlight')) ? ' ctehighlightallowed' : '';
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo get_html_lang();?>" class="<?php echo $htmlclass;?>">

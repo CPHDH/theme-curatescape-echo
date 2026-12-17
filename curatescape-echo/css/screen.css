@@ -3398,6 +3398,46 @@ a#menu-admin-bar-welcome + ul {
   width: 200% !important;
 }
 
+/* CuratescapeTagEnhancements */
+.cte-enhanced .cte-content {
+  padding: 0 0 0.5lh;
+}
+
+.cte-enhanced .cte-content ul{
+  padding: 0 0 0.5lh;
+  font-family: var(--font-ui);
+  line-height: 1.4;
+}
+.ctehighlightallowed .hTagcloud ul li a.cte-tag-has-enhancement {
+  line-height: 1;
+  border: 1px solid;
+  padding: .25lh;
+  background: var(--site-header-bg-color-1);
+  filter: none;
+  color: var(--site-header-nav-color);
+}
+
+.ctehighlightallowed .hTagcloud ul li a.cte-tag-has-enhancement:hover,
+.ctehighlightallowed .hTagcloud ul li a.cte-tag-has-enhancement:focus,
+.ctehighlightallowed .hTagcloud ul li a.cte-tag-has-enhancement:active {
+  background: var(--site-header-bg-color-2);
+}
+
+.ctehighlightallowed .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement {
+  background: var(--site-header-bg-color-2);
+}
+
+.ctehighlightallowed .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement:hover,
+.ctehighlightallowed .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement:focus,
+.ctehighlightallowed .hTagcloud ul li:nth-child(2n) a.cte-tag-has-enhancement:active {
+  .ctehighlightallowed background: var(--site-header-bg-color-1);
+}
+
+.ctehighlightallowed .hTagcloud ul li a.cte-tag-has-enhancement .count {
+  color: var(--site-header-nav-color);
+  opacity: .9;
+}
+
 /* Stealth Mode */
 body#home.stealth header,
 body#home.stealth footer,
