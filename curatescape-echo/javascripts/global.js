@@ -191,33 +191,6 @@ menu_btn.addEventListener("click", (e) => {
     }
   }, 300);
 });
-// SMOOTH SCROLL PAST NAV ON SEARCH/QUERY RESULTS
-document.onreadystatechange = () => {
-  let reduced_motion =
-    "matchMedia" in window
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false;
-  let referrer = document.referrer;
-  if (
-    "scrollBehavior" in document.documentElement.style &&
-    !reduced_motion &&
-    !(referrer && !referrer.includes(window.location.origin))
-  ) {
-    let reduced_motion =
-      "matchMedia" in window
-        ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        : false;
-    if (main) {
-      if ((data = main.dataset) && data.scrollto) {
-        let target = document.getElementById(data.scrollto);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth" });
-          target.focus();
-        }
-      }
-    }
-  }
-};
 // FIX DOUBLE ACTIVE CLASS (https://github.com/omeka/Omeka/issues/952)
 if (secondary_nav_actives.length) {
   if (secondary_nav_actives.length > 1) {
